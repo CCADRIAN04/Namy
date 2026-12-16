@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123d2b"><title>Finanzas — Control personal</title>
+<style>
+:root{--bg:#f3f6f4;--paper:#fff;--ink:#17251e;--muted:#758279;--line:#e5ece7;--green:#176342;--deep:#103d2b;--soft:#eaf4ed;--red:#b43c34;--amber:#a66b16;--blue:#426b83;--shadow:0 9px 28px rgba(23,53,37,.055)}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#eaf2ec 0,#f4f7f4 310px,var(--bg) 100%)}button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9bcbb0;outline-offset:2px}.app{max-width:780px;margin:auto;padding:17px 15px 42px}
+.hero{position:relative;overflow:hidden;padding:26px 23px 24px;border-radius:26px;color:#fff;background:linear-gradient(125deg,#103c29,#176342 62%,#287b53);box-shadow:0 16px 38px #123b2b25}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff24;border-radius:50%;right:-90px;top:-140px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:#c5e4d0}.hero h1{font-size:29px;line-height:1.1;letter-spacing:-1px;margin:9px 0 7px}.hero p{margin:0;color:#d8e9de;font-size:12px}.hero-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hero-chip{border:1px solid #ffffff38;border-radius:30px;padding:5px 10px;background:#ffffff0d;font-size:10px;color:#e4f1e8}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.metric{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);min-width:0}.metric.primary{background:linear-gradient(145deg,#e4f3e8,#f7fbf8);border-color:#d1e8d8}.metric .k{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800}.metric .v{font-size:22px;font-weight:850;letter-spacing:-.7px;margin-top:7px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metric.primary .v{color:var(--green)}.metric .s{font-size:10px;color:var(--muted);margin-top:4px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel h2{font-size:15px;letter-spacing:-.2px;margin:0;font-weight:850}.hint{font-size:10px;color:var(--muted);text-align:right}
+.tabs{display:flex;gap:6px;overflow:auto;padding:2px 0 10px;margin:12px 0 2px;scrollbar-width:none}.tab{border:1px solid var(--line);background:#fff;color:#647269;padding:9px 13px;border-radius:30px;white-space:nowrap;font-size:11px;font-weight:750}.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;font-size:11px;color:#526359;font-weight:750;margin:12px 0 6px}input,select{width:100%;min-height:43px;padding:10px 12px;border:1px solid #dfe8e1;border-radius:11px;background:#fbfcfb;color:var(--ink)}input:focus,select:focus{border-color:#73b18b;outline:none;box-shadow:0 0 0 3px #6fb18b20}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:11px;min-height:43px;padding:10px 14px;background:linear-gradient(135deg,#1b7049,#145538);color:#fff;font-weight:800;font-size:12px;margin-top:13px;width:100%;box-shadow:0 5px 12px #185d3c20}.btn.secondary{background:#eff6f1;color:#205b3d;border:1px solid #dcebe0;box-shadow:none}.btn.ghost{background:#fff;color:#53645a;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fff2f0;color:#a72e26;border:1px solid #f2dcd8;box-shadow:none}.btn.small{width:auto;min-height:29px;margin:0;padding:5px 9px;font-size:10px}.notice{font-size:11px;color:var(--muted);margin-top:9px;min-height:15px}.track{height:9px;background:#edf2ee;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#278052,#79bd91);border-radius:20px;transition:width .2s}.fill.warn{background:linear-gradient(90deg,#d28a39,#bd4138)}.barline{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin:8px 0}.insight{border:1px solid #dcebe0;background:#f4faf6;border-radius:14px;padding:12px;margin-top:10px;font-size:12px}.insight.warn{background:#fff8ec;border-color:#f1dfbd}.insight.bad{background:#fff3f1;border-color:#f0d4cf}.insight strong{display:block;margin-bottom:3px}.statrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf1ed;font-size:12px}.statrow:last-child{border:0}.tx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf1ed}.tx:last-child{border:0}.txmain{min-width:0}.txname{font-size:12px;font-weight:750;overflow-wrap:anywhere}.txmeta{font-size:10px;color:var(--muted);margin-top:4px}.txright{display:flex;align-items:center;gap:7px;flex-shrink:0}.txamount{font-size:12px;font-weight:850;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:16px;border:1px dashed #dce7de;border-radius:12px;color:#87938b;background:#f8faf8;font-size:12px;text-align:center}.pill{display:inline-block;font-size:9px;font-weight:800;border-radius:20px;padding:3px 7px;background:#eff4f0;color:#5b6b60;margin-top:5px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}.goal{padding:13px 0;border-bottom:1px solid #edf1ed}.goal:last-child{border:0}.goal-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.goal-name{font-size:12px;font-weight:800}.goal-sub{font-size:10px;color:var(--muted);margin-top:3px}.goal-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.footer{text-align:center;color:#89958d;font-size:10px;padding:10px 8px}.modal-bg{position:fixed;inset:0;background:#0c2118a6;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal-bg.show{display:flex}.modal{width:min(100%,390px);background:#fff;border-radius:21px;padding:22px;box-shadow:0 20px 60px #0003}.modal h3{margin:0 0 8px;font-size:18px}.modal p{font-size:12px;color:var(--muted)}.modal .btn{margin-top:10px}.hidden{display:none!important}
+@media(min-width:570px){.app{padding:24px 20px 45px}.hero{padding:30px}.metrics{grid-template-columns:repeat(4,1fr)}.metric{padding:17px}.panel{padding:21px}}
+@media(max-width:360px){.app{padding:11px 10px 30px}.hero{padding:21px 18px}.metric{padding:12px}.metric .v{font-size:19px}.panel{padding:15px}.txright{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body><main class="app">
+<header class="hero"><div class="eyebrow">GESTIÓN FINANCIERA PERSONAL</div><h1>Mi Finanzas</h1><p>Una visión clara de tu dinero, tus compromisos y tus objetivos.</p><div class="hero-bottom"><span class="hero-chip" id="periodChip">Periodo sin configurar</span><span class="hero-chip" id="dateChip"></span></div></header>
+<div class="metrics">
+ <div class="metric primary"><div class="k">Disponible para usar</div><div class="v" id="available">S/ 300.00</div><div class="s">Después de reservas y ahorro</div></div>
+ <div class="metric"><div class="k">Patrimonio líquido</div><div class="v" id="totalFunds">S/ 300.00</div><div class="s">Saldo + ahorro reservado</div></div>
+ <div class="metric"><div class="k">Gastos del periodo</div><div class="v" id="spent">S/ 0.00</div><div class="s">Movimientos registrados</div></div>
+ <div class="metric"><div class="k">Ahorro acumulado</div><div class="v" id="saved">S/ 0.00</div><div class="s">En tus objetivos</div></div>
+</div>
+<section class="panel" id="homePanel">
+ <div class="panel-head"><h2>Tu situación financiera</h2><span class="hint" id="healthLabel">Analizando…</span></div>
+ <div class="barline"><span>Gasto de hoy</span><strong id="todayLine">S/ 0.00 / S/ 30.00</strong></div><div class="track"><div class="fill" id="dailyBar"></div></div>
+ <div class="barline"><span id="dailyLeft">Disponible del límite diario: S/ 30.00</span><span id="dailyPct">0%</span></div>
+ <div class="grid2" style="margin-top:15px"><div><div class="hint" style="text-align:left">Días restantes</div><strong id="daysLeft">—</strong></div><div><div class="hint" style="text-align:left">Presupuesto diario recomendado</div><strong id="recommendedDaily">—</strong></div></div>
+ <div id="insights"></div>
+</section>
+<nav class="tabs" aria-label="Secciones">
+ <button class="tab active" data-tab="overview">Inicio</button><button class="tab" data-tab="transactions">Movimientos</button><button class="tab" data-tab="savings">Ahorro</button><button class="tab" data-tab="planning">Planificación</button><button class="tab" data-tab="reports">Análisis</button><button class="tab" data-tab="settings">Ajustes</button>
+</nav>
+<section class="panel page" id="overview">
+ <div class="panel-head"><h2>Proyección hasta tu quincena</h2><span class="hint">Estimación dinámica</span></div>
+ <div class="grid2"><div><div class="hint" style="text-align:left">Saldo estimado al cierre</div><div style="font-size:22px;font-weight:850;margin-top:5px" id="forecast">—</div></div><div><div class="hint" style="text-align:left">Gasto diario promedio</div><div style="font-size:22px;font-weight:850;margin-top:5px" id="average">—</div></div></div>
+ <div id="forecastNote" class="insight">Configura la fecha de fin del periodo para calcular una proyección.</div>
+ <div class="panel-head" style="margin:20px 0 8px"><h2>Simular una compra</h2><span class="hint">Antes de gastar</span></div>
+ <label for="simAmount">Precio de la compra (S/)</label><input id="simAmount" type="number" min="0" step=".01" placeholder="Ej. 45.00">
+ <label for="simName">¿Qué quieres comprar? (opcional)</label><input id="simName" maxlength="60" placeholder="Ej. zapatillas">
+ <button class="btn secondary" id="simulate">Evaluar impacto</button><div id="simResult" class="notice" aria-live="polite"></div>
+</section>
+<section class="panel page hidden" id="transactions">
+ <div class="panel-head"><h2>Registrar movimiento</h2><span class="hint">Fecha y hora automáticas</span></div>
+ <div class="grid2"><div><label for="type">Tipo</label><select id="type"><option value="expense">Gasto</option><option value="income">Ingreso recibido</option></select></div><div><label for="amount">Monto (S/)</label><input id="amount" type="number" min=".01" step=".01" inputmode="decimal" placeholder="0.00"></div></div>
+ <label for="desc">Descripción</label><input id="desc" maxlength="80" placeholder="Ej. menú, pasaje, apoyo familiar">
+ <div class="grid2"><div><label for="category">Categoría</label><select id="category"><option>Comida</option><option>Transporte</option><option>Lavandería</option><option>Hogar</option><option>Salud</option><option>Compras personales</option><option>Servicios</option><option>Otros</option></select></div><div><label for="source">Origen / detalle</label><select id="source"><option>Salario</option><option>Mi hermano</option><option>Mi mamá</option><option>Préstamo recibido</option><option>Otro</option></select></div></div>
+ <button class="btn" id="addMovement">Registrar gasto</button><div class="notice" id="movementMsg" role="status"></div>
+ <div class="panel-head" style="margin:21px 0 8px"><h2>Historial</h2><span class="hint" id="count">0 movimientos</span></div>
+ <div class="filters"><input id="search" placeholder="Buscar"><select id="typeFilter"><option value="all">Todos</option><option value="expense">Gastos</option><option value="income">Ingresos</option></select></div>
+ <div class="filters"><select id="catFilter"><option value="all">Todas las categorías</option><option>Comida</option><option>Transporte</option><option>Lavandería</option><option>Hogar</option><option>Salud</option><option>Compras personales</option><option>Servicios</option><option>Otros</option></select><select id="sort"><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="high">Mayor importe</option></select></div>
+ <div id="history" class="empty">Aún no hay movimientos.</div>
+</section>
+<section class="panel page hidden" id="savings">
+ <div class="panel-head"><h2>Mis objetivos de ahorro</h2><span class="hint">Dinero separado</span></div>
+ <div class="grid2"><div><label for="goalName">Nombre del objetivo</label><input id="goalName" maxlength="45" placeholder="Ej. fondo de emergencia"></div><div><label for="goalTarget">Meta (S/)</label><input id="goalTarget" type="number" min=".01" step=".01" placeholder="500.00"></div></div>
+ <label for="goalDue">Fecha objetivo (opcional)</label><input id="goalDue" type="date"><button class="btn" id="addGoal">Crear objetivo</button><div id="goalMsg" class="notice"></div>
+ <div class="insight"><strong>Cómo funciona el ahorro</strong>Al aportar a una meta, el dinero se separa del saldo que puedes gastar, pero sigue formando parte de tus fondos. Retirar ahorro lo devuelve a tu saldo disponible.</div>
+ <div class="panel-head" style="margin:20px 0 7px"><h2>Distribución de ahorro</h2><span class="hint" id="savingsTotal">S/ 0.00</span></div><div id="goalList" class="empty">Crea tu primer objetivo de ahorro.</div>
+</section>
+<section class="panel page hidden" id="planning">
+ <div class="panel-head"><h2>Planificación y compromisos</h2><span class="hint">Evita sorpresas</span></div>
+ <h2 style="font-size:13px;margin:4px 0 8px">Gastos fijos por pagar</h2>
+ <div class="grid2"><div><label for="billName">Concepto</label><input id="billName" maxlength="50" placeholder="Ej. recibo o lavandería"></div><div><label for="billAmount">Monto (S/)</label><input id="billAmount" type="number" min=".01" step=".01" placeholder="0.00"></div></div>
+ <label for="billDate">Fecha de vencimiento</label><input id="billDate" type="date"><button class="btn" id="addBill">Añadir compromiso</button><div class="notice" id="billMsg"></div>
+ <div class="panel-head" style="margin:20px 0 7px"><h2>Compromisos pendientes</h2><span class="hint" id="reservedLabel">Reservado: S/ 0.00</span></div><div id="billList" class="empty">No tienes compromisos pendientes.</div>
+ <div class="panel-head" style="margin:22px 0 8px"><h2>Deudas personales</h2><span class="hint">Por pagar o cobrar</span></div>
+ <div class="grid2"><div><label for="debtName">Persona / concepto</label><input id="debtName" placeholder="Ej. préstamo familiar"></div><div><label for="debtAmount">Monto (S/)</label><input id="debtAmount" type="number" min=".01" step=".01" placeholder="0.00"></div></div>
+ <div class="grid2"><div><label for="debtType">Tipo</label><select id="debtType"><option value="owe">Debo</option><option value="owed">Me deben</option></select></div><div><label for="debtDue">Vencimiento (opcional)</label><input id="debtDue" type="date"></div></div>
+ <button class="btn secondary" id="addDebt">Registrar deuda</button><div id="debtMsg" class="notice"></div><div id="debtList"></div>
+</section>
+<section class="panel page hidden" id="reports">
+ <div class="panel-head"><h2>Análisis de gastos</h2><span class="hint">Basado en tus registros</span></div><div id="categoryReport" class="empty">Registra gastos para ver tus categorías.</div>
+ <div class="panel-head" style="margin:20px 0 8px"><h2>Indicadores</h2></div><div id="indicators"></div>
+</section>
+<section class="panel page hidden" id="settings">
+ <div class="panel-head"><h2>Presupuesto y periodo</h2><span class="hint">Personaliza tu ciclo</span></div>
+ <div class="grid2"><div><label for="initial">Presupuesto inicial (S/)</label><input id="initial" type="number" min="0" step=".01"></div><div><label for="dailyLimit">Límite diario deseado (S/)</label><input id="dailyLimit" type="number" min="0" step=".01"></div></div>
+ <div class="grid2"><div><label for="startDate">Inicio del periodo</label><input id="startDate" type="date"></div><div><label for="endDate">Fecha de quincena</label><input id="endDate" type="date"></div></div>
+ <button class="btn" id="saveSettings">Guardar configuración</button><div id="settingsMsg" class="notice"></div>
+ <div class="panel-head" style="margin:22px 0 8px"><h2>Respaldo de información</h2></div>
+ <button class="btn secondary" id="csv">Exportar movimientos CSV</button><button class="btn secondary" id="backup">Descargar copia de seguridad</button>
+ <label for="restore">Restaurar copia de seguridad</label><input type="file" id="restore" accept="application/json">
+ <button class="btn danger" id="reset">Restablecer toda la aplicación</button><div id="resetMsg" class="notice"></div>
+ <p class="notice">La información se almacena en este navegador y dispositivo. Descarga copias de seguridad periódicamente. Borrar los datos del navegador puede eliminar tus registros.</p>
+</section>
+<p class="footer">Control financiero personal · Las proyecciones son estimaciones basadas en tus registros, no garantías de saldo futuro.</p>
+</main>
+<div class="modal-bg" id="modal"><div class="modal"><h3 id="modalTitle">Confirmar acción</h3><p id="modalText"></p><button class="btn" id="confirm">Confirmar</button><button class="btn secondary" id="cancel">Cancelar</button></div></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),KEY='finanzas_premium_v4';
+const fresh=()=>({initial:300,dailyLimit:30,start:'',end:'',transactions:[],goals:[],bills:[],debts:[]});
+let s=fresh(),action=null;
+const money=n=>'S/ '+Number(n||0).toFixed(2),round=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
+const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dateTime=()=>new Date().toLocaleString('es-PE',{dateStyle:'short',timeStyle:'short',hour12:false});
+const fmt=d=>d?d.split('-').reverse().join('/'):'Sin fecha';
+const total=a=>a.reduce((v,x)=>v+Number(x.amount||0),0);
+const expenses=()=>s.transactions.filter(x=>x.type==='expense'),incomes=()=>s.transactions.filter(x=>x.type==='income');
+const saved=()=>total(s.goals.map(g=>({amount:g.saved||0})));
+const billReserve=()=>total(s.bills.filter(b=>!b.paid));
+const available=()=>s.initial+total(incomes())-total(expenses())-saved()-billReserve();
+const liquid=()=>available()+saved();
+const spentToday=()=>total(expenses().filter(x=>x.day===today()));
+const daysLeft=()=>s.end?Math.max(0,Math.ceil((new Date(s.end+'T23:59:59').getTime()-Date.now())/86400000)):null;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch(e){return false}}
+function load(){try{let v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.transactions))s={...fresh(),...v,goals:Array.isArray(v.goals)?v.goals:[],bills:Array.isArray(v.bills)?v.bills:[],debts:Array.isArray(v.debts)?v.debts:[]}}catch(e){}}
+function say(id,msg){$(id).textContent=msg}
+function ask(title,msg,fn){$('modalTitle').textContent=title;$('modalText').textContent=msg;action=fn;$('modal').classList.add('show')}
+$('confirm').onclick=()=>{if(action)action();action=null;$('modal').classList.remove('show')};$('cancel').onclick=()=>{$('modal').classList.remove('show');action=null};
+$('modal').onclick=e=>{if(e.target===$('modal'))$('cancel').click()};
+function make(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function row(label,value,cls=''){let e=make('div','statrow');e.append(make('span','',label),make('strong',cls,value));return e}
+function render(){
+ let exp=total(expenses()),inc=total(incomes()),av=available(),sv=saved(),day=spentToday(),lim=s.dailyLimit;
+ $('available').textContent=money(av);$('available').classList.toggle('negative',av<0);$('totalFunds').textContent=money(liquid());$('spent').textContent=money(exp);$('saved').textContent=money(sv);
+ $('dateChip').textContent=new Date().toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'});
+ $('periodChip').textContent=s.start&&s.end?`Periodo ${fmt(s.start)} – ${fmt(s.end)}`:'Configura tu quincena en Ajustes';
+ let pct=lim>0?day/lim*100:0;$('todayLine').textContent=money(day)+' / '+money(lim);$('dailyBar').style.width=Math.min(100,pct)+'%';$('dailyBar').classList.toggle('warn',pct>=80);
+ $('dailyLeft').textContent=lim?day>lim?'Exceso de '+money(day-lim):'Restante del límite: '+money(lim-day):'Límite diario desactivado';$('dailyPct').textContent=Math.round(pct)+'%';
+ let days=daysLeft();$('daysLeft').textContent=days===null?'Configura la fecha':days===0?'Último día':days+' días';
+ let daily=days!==null&&days>=0?av/Math.max(1,days+1):null;$('recommendedDaily').textContent=daily===null?'—':money(Math.max(0,daily));
+ let elapsed=s.start?Math.max(1,Math.ceil((Date.now()-new Date(s.start+'T00:00:00').getTime())/86400000)):Math.max(1,new Set(expenses().map(x=>x.day)).size||1);
+ let avg=exp/elapsed,forecast=days===null?null:av-avg*days;
+ $('forecast').textContent=forecast===null?'—':money(forecast);$('average').textContent=money(avg);
+ let note=$('forecastNote');note.className='insight';note.textContent=forecast===null?'Configura la fecha de fin de tu periodo para estimar cuánto dinero podría quedarte.':forecast<0?'Al ritmo actual, podrías quedarte corto antes de la quincena. Reduce gastos variables o revisa tus compromisos.':`Si mantienes un gasto promedio de ${money(avg)} al día, tu saldo estimado al cierre sería ${money(forecast)}. Es una proyección, no una garantía.`;
+ if(forecast!==null&&forecast<0)note.classList.add('bad');else if(forecast!==null&&forecast<av*.25)note.classList.add('warn');
+ let health=$('healthLabel');health.textContent=av<0?'Saldo negativo':pct>100?'Límite excedido':forecast!==null&&forecast<0?'Riesgo de déficit':'Situación controlada';
+ let insights=$('insights');insights.replaceChildren();
+ if(av<0)insights.append(make('div','insight bad','Tu saldo disponible es negativo. Revisa los gastos y compromisos pendientes.'));
+ else if(forecast!==null&&forecast<0)insights.append(make('div','insight warn','Tu ritmo de gasto proyecta un déficit. Considera reducir gastos no esenciales.'));
+ else if(lim>0&&pct>=80)insights.append(make('div','insight warn','Ya utilizaste al menos el 80 % de tu límite diario.'));
+ else insights.append(make('div','insight','Vas dentro de tus parámetros actuales. Mantén el seguimiento de tus gastos.'));
+ $('initial').value=s.initial;$('dailyLimit').value=s.dailyLimit;$('startDate').value=s.start;$('endDate').value=s.end;
+ renderTransactions();renderGoals();renderBills();renderDebts();renderReports();
+}
+function renderTransactions(){
+ let list=[...s.transactions],q=$('search').value.toLowerCase(),typ=$('typeFilter').value,cat=$('catFilter').value,sort=$('sort').value;
+ list=list.filter(x=>(!q||(x.description+' '+x.category+' '+(x.source||'')).toLowerCase().includes(q))&&(typ==='all'||x.type===typ)&&(cat==='all'||x.category===cat));
+ list.sort((a,b)=>sort==='old'?a.ts-b.ts:sort==='high'?b.amount-a.amount:b.ts-a.ts);
+ $('count').textContent=list.length+' movimientos';let box=$('history');box.replaceChildren();box.className=list.length?'':'empty';if(!list.length){box.textContent='No hay movimientos que coincidan con el filtro.';return}
+ list.forEach(x=>{let line=make('div','tx'),left=make('div','txmain'),right=make('div','txright');left.append(make('div','txname',x.description),make('div','txmeta',`${x.datetime} · ${x.category}${x.source?' · '+x.source:''}`));let val=make('strong','txamount '+(x.type==='income'?'positive':'negative'),(x.type==='income'?'+ ':'− ')+money(x.amount));let del=make('button','btn small danger','Quitar');del.onclick=()=>ask('Eliminar movimiento','Se eliminará este registro y se recalculará tu saldo.',()=>{s.transactions=s.transactions.filter(t=>t.id!==x.id);persist();render()});right.append(val,del);line.append(left,right);box.append(line)});
+}
+function renderGoals(){
+ let box=$('goalList');box.replaceChildren();box.className=s.goals.length?'':'empty';if(!s.goals.length)box.textContent='Todavía no tienes objetivos de ahorro.';
+ s.goals.forEach(g=>{let wrap=make('div','goal'),top=make('div','goal-top'),left=make('div',''),right=make('strong','',money(g.saved)+' / '+money(g.target));left.append(make('div','goal-name',g.name),make('div','goal-sub',g.due?'Meta: '+fmt(g.due):'Sin fecha objetivo'));top.append(left,right);let track=make('div','track');track.style.marginTop='10px';let fill=make('div','fill');fill.style.width=Math.min(100,g.saved/g.target*100)+'%';track.append(fill);let actions=make('div','goal-actions');let add=make('button','btn small','Aportar');add.onclick=()=>{let n=Number(prompt('¿Cuánto deseas transferir a este objetivo?'));if(!Number.isFinite(n)||n<=0)return;if(n>available()){alert('No tienes suficiente saldo disponible para ese aporte.');return}g.saved=round(g.saved+n);persist();render()};let take=make('button','btn small secondary','Retirar');take.onclick=()=>{let n=Number(prompt('¿Cuánto deseas retirar de este objetivo?'));if(!Number.isFinite(n)||n<=0)return;if(n>g.saved){alert('El retiro supera el ahorro de este objetivo.');return}g.saved=round(g.saved-n);persist();render()};let del=make('button','btn small danger','Eliminar');del.onclick=()=>ask('Eliminar objetivo','El dinero ahorrado se devolverá al saldo disponible.',()=>{s.goals=s.goals.filter(z=>z.id!==g.id);persist();render()});actions.append(add,take,del);wrap.append(top,track,actions);box.append(wrap)});
+ $('savingsTotal').textContent=money(saved());
+}
+function renderBills(){
+ let box=$('billList');box.replaceChildren();box.className=s.bills.length?'':'empty';if(!s.bills.length)box.textContent='No tienes compromisos pendientes.';
+ s.bills.forEach(b=>{let line=make('div','tx'),l=make('div','txmain'),r=make('div','txright');l.append(make('div','txname',b.name),make('div','txmeta',(b.date?'Vence '+fmt(b.date):'Sin fecha')+(b.paid?' · Pagado':' · Pendiente')));r.append(make('strong','txamount',money(b.amount)));if(!b.paid){let paid=make('button','btn small','Pagado');paid.onclick=()=>ask('Confirmar pago',`Se registrará ${money(b.amount)} como gasto.`,()=>{b.paid=true;s.transactions.push({id:uid(),type:'expense',description:b.name,amount:b.amount,category:'Servicios',source:'Gasto fijo',datetime:dateTime(),day:today(),ts:Date.now()});persist();render()});r.append(paid)}let del=make('button','btn small danger','×');del.setAttribute('aria-label','Eliminar compromiso');del.onclick=()=>ask('Eliminar compromiso','Se quitará esta reserva de tu planificación.',()=>{s.bills=s.bills.filter(x=>x.id!==b.id);persist();render()});r.append(del);line.append(l,r);box.append(line)});
+ $('reservedLabel').textContent='Reservado: '+money(billReserve());
+}
+function renderDebts(){
+ let box=$('debtList');box.replaceChildren();if(!s.debts.length){box.className='empty';box.textContent='No hay deudas registradas.';return}box.className='';
+ s.debts.forEach(d=>{let line=make('div','tx'),l=make('div','txmain'),r=make('div','txright');l.append(make('div','txname',d.name),make('div','txmeta',(d.type==='owe'?'Debes':'Te deben')+(d.due?' · '+fmt(d.due):'')));r.append(make('strong','txamount '+(d.type==='owe'?'negative':'positive'),money(d.amount)));let del=make('button','btn small danger','Quitar');del.onclick=()=>ask('Eliminar deuda','Se eliminará este registro de deuda.',()=>{s.debts=s.debts.filter(x=>x.id!==d.id);persist();render()});r.append(del);line.append(l,r);box.append(line)});
+}
+function renderReports(){
+ let box=$('categoryReport');box.replaceChildren();let map={};expenses().forEach(x=>map[x.category||'Otros']=(map[x.category||'Otros']||0)+x.amount);let entries=Object.entries(map).sort((a,b)=>b[1]-a[1]);box.className=entries.length?'':'empty';if(!entries.length)box.textContent='Registra gastos para generar un análisis.';
+ entries.forEach(([name,val])=>{let wrap=make('div','');wrap.style.margin='12px 0';let line=make('div','barline');line.append(make('strong','',name),make('span','',money(val)));let track=make('div','track'),fill=make('div','fill');fill.style.width=(val/(total(expenses())||1)*100)+'%';track.append(fill);wrap.append(line,track);box.append(wrap)});
+ let avg=total(expenses())/Math.max(1,new Set(expenses().map(x=>x.day)).size);let ind=$('indicators');ind.replaceChildren();ind.append(row('Total de ingresos',money(total(incomes())),'positive'),row('Total de gastos',money(total(expenses())),'negative'),row('Promedio por día con gasto',money(avg)),row('Porcentaje del presupuesto consumido',s.initial?Math.round(total(expenses())/s.initial*100)+'%':'—'),row('Ahorro separado',money(saved())),row('Compromisos pendientes',money(billReserve())));
+}
+$('addMovement').onclick=()=>{let type=$('type').value,desc=$('desc').value.trim(),amount=Number($('amount').value);if(!desc||!Number.isFinite(amount)||amount<=0){say('movementMsg','Completa la descripción y registra un monto válido.');return}if(type==='expense'&&amount>available())say('movementMsg','Aviso: este gasto supera tu saldo disponible; se registrará para mantener un historial real.');else say('movementMsg','Movimiento registrado correctamente.');s.transactions.push({id:uid(),type,description:desc,amount:round(amount),category:type==='income'?'Ingreso':$('category').value,source:$('source').value,datetime:dateTime(),day:today(),ts:Date.now()});persist();$('desc').value='';$('amount').value='';render();if(type==='expense'&&s.dailyLimit>0&&spentToday()>s.dailyLimit)ask('Límite diario superado',`Hoy has registrado ${money(spentToday())}. Tu límite es ${money(s.dailyLimit)}.`,()=>{})};
+$('type').onchange=()=>{$('addMovement').textContent=$('type').value==='income'?'Registrar ingreso':'Registrar gasto';$('category').disabled=$('type').value==='income'};
+$('addGoal').onclick=()=>{let name=$('goalName').value.trim(),target=Number($('goalTarget').value);if(!name||!Number.isFinite(target)||target<=0){say('goalMsg','Indica un nombre y una meta mayor que cero.');return}s.goals.push({id:uid(),name,target:round(target),saved:0,due:$('goalDue').value});persist();$('goalName').value='';$('goalTarget').value='';$('goalDue').value='';say('goalMsg','Objetivo creado. Ya puedes realizar aportes.');render()};
+$('addBill').onclick=()=>{let name=$('billName').value.trim(),amount=Number($('billAmount').value);if(!name||!Number.isFinite(amount)||amount<=0){say('billMsg','Completa el concepto y el monto.');return}s.bills.push({id:uid(),name,amount:round(amount),date:$('billDate').value,paid:false});persist();$('billName').value='';$('billAmount').value='';$('billDate').value='';say('billMsg','Compromiso añadido y monto reservado.');render()};
+$('addDebt').onclick=()=>{let name=$('debtName').value.trim(),amount=Number($('debtAmount').value);if(!name||!Number.isFinite(amount)||amount<=0){say('debtMsg','Completa el concepto y el monto.');return}s.debts.push({id:uid(),name,amount:round(amount),type:$('debtType').value,due:$('debtDue').value});persist();$('debtName').value='';$('debtAmount').value='';$('debtDue').value='';say('debtMsg','Deuda registrada.');render()};
+$('saveSettings').onclick=()=>{let initial=Number($('initial').value),lim=Number($('dailyLimit').value),start=$('startDate').value,end=$('endDate').value;if($('initial').value===''||$('dailyLimit').value===''||!Number.isFinite(initial)||initial<0||!Number.isFinite(lim)||lim<0||(start&&end&&start>end)){say('settingsMsg','Revisa los importes y las fechas.');return}s.initial=round(initial);s.dailyLimit=round(lim);s.start=start;s.end=end;persist();render();say('settingsMsg','Configuración guardada.')};
+$('simulate').onclick=()=>{let amount=Number($('simAmount').value),name=$('simName').value.trim()||'Esta compra';if(!Number.isFinite(amount)||amount<=0){say('simResult','Introduce un precio válido.');return}let after=available()-amount,days=daysLeft(),daily=days===null?null:after/Math.max(1,days+1);say('simResult',`${name}: después de comprarlo tendrías ${money(after)} disponibles.`+(daily===null?' Configura la fecha de quincena para calcular el nuevo ritmo diario.':` Tu nuevo margen diario aproximado sería ${money(Math.max(0,daily))}.`)+(after<0?' La compra supera tu dinero disponible.':''));};
+['search','typeFilter','catFilter','sort'].forEach(k=>$(k).addEventListener(k==='search'?'input':'change',renderTransactions));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab));$('homePanel').classList.toggle('hidden',b.dataset.tab!=='overview')});
+function download(data,name,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+$('csv').onclick=()=>{if(!s.transactions.length){say('settingsMsg','No hay movimientos para exportar.');return}let rows=[['Fecha','Tipo','Descripción','Categoría','Origen','Monto'],...s.transactions.map(x=>[x.datetime,x.type,x.description,x.category,x.source,x.amount.toFixed(2)])];download('\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'movimientos_financieros.csv','text/csv;charset=utf-8')};
+$('backup').onclick=()=>download(JSON.stringify(s,null,2),'respaldo_finanzas.json','application/json');
+$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!Array.isArray(v.transactions)||!Array.isArray(v.goals)||!Number.isFinite(Number(v.initial)))throw Error();ask('Restaurar respaldo','La información actual será reemplazada por el archivo seleccionado.',()=>{s={...fresh(),...v};persist();render();say('settingsMsg','Respaldo restaurado correctamente.')})}catch(err){say('settingsMsg','El archivo no parece ser un respaldo válido.')}e.target.value=''};
+$('reset').onclick=()=>ask('Restablecer aplicación','Se borrarán movimientos, objetivos, compromisos y ajustes. Descarga un respaldo si deseas conservarlos.',()=>{s=fresh();persist();render();say('resetMsg','Aplicación restablecida a S/ 300.00 y límite diario de S/ 30.00.')});
+load();render();
+})();
+</script></body></html>
